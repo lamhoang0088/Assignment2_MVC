@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Assignment2_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="Assignment2_DBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Items" EntityType="Assignment2_DBModel.Item" />
+    <EntitySet Name="Orders" EntityType="Assignment2_DBModel.Order" />
+    <EntitySet Name="OrderDetails" EntityType="Assignment2_DBModel.OrderDetail" />
+    <EntitySet Name="Users" EntityType="Assignment2_DBModel.User" />
+    <AssociationSet Name="FK__OrderDeta__ItemI__4316F928" Association="Assignment2_DBModel.FK__OrderDeta__ItemI__4316F928">
+      <End Role="Item" EntitySet="Items" />
+      <End Role="OrderDetail" EntitySet="OrderDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderDeta__Order__4222D4EF" Association="Assignment2_DBModel.FK__OrderDeta__Order__4222D4EF">
+      <End Role="Order" EntitySet="Orders" />
+      <End Role="OrderDetail" EntitySet="OrderDetails" />
+    </AssociationSet>
+    <EntitySet Name="Agents" EntityType="Assignment2_DBModel.Agent" />
+    <AssociationSet Name="FK__Order__AgentID__3F466844" Association="Assignment2_DBModel.FK__Order__AgentID__3F466844">
+      <End Role="Agent" EntitySet="Agents" />
+      <End Role="Order" EntitySet="Orders" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Item">
+    <Key>
+      <PropertyRef Name="ItemID" />
+    </Key>
+    <Property Name="ItemID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ItemName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Size" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="OrderDetails" Relationship="Assignment2_DBModel.FK__OrderDeta__ItemI__4316F928" FromRole="Item" ToRole="OrderDetail" />
+  </EntityType>
+  <EntityType Name="Order">
+    <Key>
+      <PropertyRef Name="OrderID" />
+    </Key>
+    <Property Name="OrderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="OrderDetails" Relationship="Assignment2_DBModel.FK__OrderDeta__Order__4222D4EF" FromRole="Order" ToRole="OrderDetail" />
+    <NavigationProperty Name="Agent" Relationship="Assignment2_DBModel.FK__Order__AgentID__3F466844" FromRole="Order" ToRole="Agent" />
+  </EntityType>
+  <EntityType Name="OrderDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Quantity" Type="Int32" />
+    <Property Name="UnitAmount" Type="Decimal" Precision="18" Scale="2" />
+    <NavigationProperty Name="Item" Relationship="Assignment2_DBModel.FK__OrderDeta__ItemI__4316F928" FromRole="OrderDetail" ToRole="Item" />
+    <NavigationProperty Name="Order" Relationship="Assignment2_DBModel.FK__OrderDeta__Order__4222D4EF" FromRole="OrderDetail" ToRole="Order" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IsLock" Type="Boolean" />
+  </EntityType>
+  <Association Name="FK__OrderDeta__ItemI__4316F928">
+    <End Type="Assignment2_DBModel.Item" Role="Item" Multiplicity="0..1" />
+    <End Type="Assignment2_DBModel.OrderDetail" Role="OrderDetail" Multiplicity="*" />
+  </Association>
+  <Association Name="FK__OrderDeta__Order__4222D4EF">
+    <End Type="Assignment2_DBModel.Order" Role="Order" Multiplicity="0..1" />
+    <End Type="Assignment2_DBModel.OrderDetail" Role="OrderDetail" Multiplicity="*" />
+  </Association>
+  <EntityType Name="Agent">
+    <Key>
+      <PropertyRef Name="AgentID" />
+    </Key>
+    <Property Name="AgentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AgentName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Orders" Relationship="Assignment2_DBModel.FK__Order__AgentID__3F466844" FromRole="Agent" ToRole="Order" />
+  </EntityType>
+  <Association Name="FK__Order__AgentID__3F466844">
+    <End Type="Assignment2_DBModel.Agent" Role="Agent" Multiplicity="0..1" />
+    <End Type="Assignment2_DBModel.Order" Role="Order" Multiplicity="*" />
+  </Association>
+</Schema>

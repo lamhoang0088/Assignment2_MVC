@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8a1f70c18799478a9345d2960a9a4290" Name="Diagram1" ZoomLevel="115">
+        <EntityTypeShape EntityType="Assignment2_DBModel.Item" Width="1.5" PointX="3.375" PointY="4" />
+        <EntityTypeShape EntityType="Assignment2_DBModel.Order" Width="1.5" PointX="3.375" PointY="1" />
+        <EntityTypeShape EntityType="Assignment2_DBModel.OrderDetail" Width="1.5" PointX="5.625" PointY="0.875" />
+        <EntityTypeShape EntityType="Assignment2_DBModel.User" Width="1.5" PointX="0.75" PointY="3.75" />
+        <AssociationConnector Association="Assignment2_DBModel.FK__OrderDeta__ItemI__4316F928" />
+        <AssociationConnector Association="Assignment2_DBModel.FK__OrderDeta__Order__4222D4EF" />
+        <EntityTypeShape EntityType="Assignment2_DBModel.Agent" Width="1.5" PointX="1.125" PointY="1" />
+        <AssociationConnector Association="Assignment2_DBModel.FK__Order__AgentID__3F466844" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

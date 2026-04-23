@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Assignment2_DBModelStoreContainer" CdmEntityContainer="Assignment2_DBEntities">
+    <EntitySetMapping Name="Items">
+      <EntityTypeMapping TypeName="Assignment2_DBModel.Item">
+        <MappingFragment StoreEntitySet="Item">
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+          <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Orders">
+      <EntityTypeMapping TypeName="Assignment2_DBModel.Order">
+        <MappingFragment StoreEntitySet="Order">
+          <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OrderDetails">
+      <EntityTypeMapping TypeName="Assignment2_DBModel.OrderDetail">
+        <MappingFragment StoreEntitySet="OrderDetail">
+          <ScalarProperty Name="UnitAmount" ColumnName="UnitAmount" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Users">
+      <EntityTypeMapping TypeName="Assignment2_DBModel.User">
+        <MappingFragment StoreEntitySet="Users">
+          <ScalarProperty Name="IsLock" ColumnName="IsLock" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="FK__OrderDeta__ItemI__4316F928" TypeName="Assignment2_DBModel.FK__OrderDeta__ItemI__4316F928" StoreEntitySet="OrderDetail">
+      <EndProperty Name="OrderDetail">
+        <ScalarProperty Name="ID" ColumnName="ID" />
+      </EndProperty>
+      <EndProperty Name="Item">
+        <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+      </EndProperty>
+      <Condition ColumnName="ItemID" IsNull="false" />
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="FK__OrderDeta__Order__4222D4EF" TypeName="Assignment2_DBModel.FK__OrderDeta__Order__4222D4EF" StoreEntitySet="OrderDetail">
+      <EndProperty Name="OrderDetail">
+        <ScalarProperty Name="ID" ColumnName="ID" />
+      </EndProperty>
+      <EndProperty Name="Order">
+        <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+      </EndProperty>
+      <Condition ColumnName="OrderID" IsNull="false" />
+    </AssociationSetMapping>
+    <EntitySetMapping Name="Agents">
+      <EntityTypeMapping TypeName="Assignment2_DBModel.Agent">
+        <MappingFragment StoreEntitySet="Agent">
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="AgentName" ColumnName="AgentName" />
+          <ScalarProperty Name="AgentID" ColumnName="AgentID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="FK__Order__AgentID__3F466844" TypeName="Assignment2_DBModel.FK__Order__AgentID__3F466844" StoreEntitySet="Order">
+      <EndProperty Name="Order">
+        <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+      </EndProperty>
+      <EndProperty Name="Agent">
+        <ScalarProperty Name="AgentID" ColumnName="AgentID" />
+      </EndProperty>
+      <Condition ColumnName="AgentID" IsNull="false" />
+    </AssociationSetMapping>
+  </EntityContainerMapping>
+</Mapping>
